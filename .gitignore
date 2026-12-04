@@ -40,3 +40,12 @@ build/
 .idea/
 *.log
 
+# Archivos auxiliares y evidencias locales
+Revision.zip
+auditoria_inicial.txt
+compilacion.txt
+password-diff.txt
+prueba-empleado.txt
+
+# Archivos generados por las exportaciones
+/exportaciones/

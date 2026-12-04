@@ -1,3 +1,4 @@
+
 package com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.menu;
 
 import java.util.Optional;
@@ -14,13 +15,20 @@ public enum MenuOption {
   UPDATE_USER(4, "Update user"),
   DELETE_USER(5, "Delete user"),
 
+  LOGIN(6, "Login"),
+
   LIST_EMPLEADOS(7, "List all employees"),
   FIND_EMPLEADO(8, "Find employee by ID"),
   CREATE_EMPLEADO(9, "Create employee"),
   UPDATE_EMPLEADO(10, "Update employee"),
   DELETE_EMPLEADO(11, "Delete employee"),
 
-  LOGIN(6, "Login"),
+  CEA1(12, "CEA1 - Highest active salary"),
+  CEA3(13, "CEA3 - Trienios by date"),
+  CEA4(14, "CEA4 - Active managers"),
+  CEA7(15, "CEA7 - Advances and deductions"),
+  CEA14(16, "CEA14 - Employees aged 58 or older"),
+
   EXIT(0, "Exit");
 
   private final int number;
@@ -35,4 +43,3 @@ public enum MenuOption {
     return Optional.empty();
   }
 }
-
