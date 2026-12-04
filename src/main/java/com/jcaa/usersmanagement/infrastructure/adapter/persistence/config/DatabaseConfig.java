@@ -1,11 +1,37 @@
+
 package com.jcaa.usersmanagement.infrastructure.adapter.persistence.config;
 
 public record DatabaseConfig(
-    String host, int port, String databaseName, String username, String password) {
-  private static final String URL_TEMPLATE =
-      "jdbc:mysql://%s:%d/%s?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+        String host,
+        int port,
+        String databaseName,
+        String username,
+        String password,
+        boolean useSsl) {
 
-  public String buildJdbcUrl() {
-    return String.format(URL_TEMPLATE, host, port, databaseName);
-  }
+    public DatabaseConfig(
+            final String host,
+            final int port,
+            final String databaseName,
+            final String username,
+            final String password) {
+        this(host, port, databaseName, username, password, false);
+    }
+
+    public String buildJdbcUrl() {
+        final String baseUrl = String.format(
+                "jdbc:mysql://%s:%d/%s",
+                host,
+                port,
+                databaseName
+        );
+
+        if (useSsl) {
+            return baseUrl
+                    + "?sslMode=VERIFY_IDENTITY&serverTimezone=UTC";
+        }
+
+        return baseUrl
+                + "?sslMode=DISABLED&serverTimezone=UTC";
+    }
 }

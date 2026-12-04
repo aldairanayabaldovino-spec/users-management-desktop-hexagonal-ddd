@@ -1,9 +1,12 @@
+
 package com.jcaa.usersmanagement;
 
 import com.jcaa.usersmanagement.infrastructure.config.DependencyContainer;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.UserManagementCli;
 import com.jcaa.usersmanagement.infrastructure.entrypoint.desktop.cli.io.ConsoleIO;
+
 import java.util.Scanner;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,11 +22,16 @@ public final class Main {
                 new DependencyContainer();
 
         try (final Scanner scanner = new Scanner(System.in)) {
-            new UserManagementCli(
-                    container.userController(),
-                    container.empleadoController(),
-                    new ConsoleIO(scanner, System.out)
-            ).start();
+            
+new UserManagementCli(
+        container.exportacionNotificationService(),
+        container.userController(),
+        container.empleadoController(),
+        container.cea2QueryController(),
+        container.exportarResultadoController(),
+        new ConsoleIO(scanner, System.out)
+).start();
+
         }
     }
 }
