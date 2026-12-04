@@ -1,220 +1,261 @@
-# Gestión de Usuarios y Empleados - CEA
+Gestión de Usuarios y Empleados -- Caso de Estudio Asignado 2
+Aplicación de consola desarrollada en Java 17 para la gestión de
+usuarios y empleados mediante operaciones CRUDL (crear, consultar,
+actualizar, eliminar y listar). El proyecto utiliza arquitectura
+hexagonal y principios de Domain-Driven Design (DDD).
 
-Aplicación de escritorio desarrollada en Java que permite gestionar usuarios y empleados mediante operaciones CRUDL (crear, consultar, actualizar, eliminar y listar). El proyecto utiliza arquitectura hexagonal, principios de Domain-Driven Design (DDD), consultas SQL mediante JDBC, generación de reportes y notificaciones por correo electrónico.
-
-El sistema también incorpora funcionalidades de consulta y exportación de información relacionadas con las actividades CEA, permitiendo obtener resultados desde una base de datos en la nube y generar archivos en diferentes formatos.
-
-## Tecnologías utilizadas
-
-- **Java 17:** lenguaje de programación utilizado para el desarrollo de la aplicación.
-- **Maven:** herramienta para la gestión de dependencias y construcción del proyecto.
-- **MySQL:** sistema de gestión de bases de datos utilizado para la persistencia de usuarios y empleados.
-- **TiDB Cloud:** servicio de base de datos en la nube utilizado para las consultas CEA2.
-- **JDBC:** tecnología utilizada para establecer conexiones y ejecutar consultas SQL.
-- **JSON:** formato utilizado para la exportación de resultados.
-- **Excel (.xlsx):** formato utilizado para generar archivos de hojas de cálculo.
-- **PDF:** formato utilizado para generar documentos con los resultados de las consultas.
-- **JavaMail:** biblioteca utilizada para implementar el envío de correos electrónicos.
-- **Brevo:** servicio SMTP utilizado para el envío de notificaciones.
-- **JUnit 5:** framework utilizado para las pruebas unitarias.
-- **JaCoCo:** herramienta utilizada para medir la cobertura de las pruebas.
-- **Apache NetBeans:** entorno de desarrollo utilizado para trabajar con el proyecto.
-
-## Arquitectura del proyecto
-
-El proyecto está organizado siguiendo los principios de la arquitectura hexagonal, separando las responsabilidades del sistema en diferentes capas:
-
-- **Dominio:** contiene los modelos, objetos de valor, eventos, excepciones y patrones relacionados con las reglas del negocio.
-- **Aplicación:** contiene los casos de uso, servicios y puertos que coordinan las operaciones del sistema.
-- **Infraestructura:** contiene los adaptadores, mecanismos de persistencia, conexiones a bases de datos, configuración y componentes de entrada y salida.
-
-Esta organización permite mantener una separación entre la lógica del negocio y los detalles técnicos de infraestructura.
-
-## Elementos de Domain-Driven Design implementados
-
-### Modelo de dominio
-
-`EmpleadoModel` representa al empleado y utiliza objetos de valor para manejar sus datos principales.
-
-### Objetos de valor (Value Objects)
-
-Se implementaron:
-
-- `NombreEmpleado`
-- `DocumentoEmpleado`
-- `CargoEmpleado`
-- `Salario`
-
-Estas clases centralizan validaciones y representan conceptos del dominio.
-
-### Eventos de dominio
-
-Se implementaron:
-
-- `EmpleadoRegistradoDomainEvent`
-- `EmpleadoActualizadoDomainEvent`
-
-Representan hechos importantes relacionados con los empleados. Las clases están creadas y probadas, aunque su publicación y consumo todavía no están conectados al flujo de los casos de uso.
-
-### Fábrica (Factory)
-
-`EmpleadoFactory` permite crear instancias de `EmpleadoModel` centralizando el proceso de construcción.
-
-### Especificación (Specification)
-
-`EmpleadoConSalarioMinimoSpecification` permite comprobar si un empleado cumple una condición relacionada con su salario mínimo.
-
-### Excepciones de dominio
-
-`EmpleadoInvalidoException` representa errores relacionados con datos inválidos de un empleado.
-
-## Funcionalidades del sistema
-
-### Gestión de usuarios
-
-La aplicación permite realizar las siguientes operaciones:
-
+Como parte de la Unidad 4 de Desarrollo de Software, se incorporó un
+módulo de cinco consultas del Caso de Estudio Asignado número 2 (CEA
+2). Las consultas se ejecutan mediante JDBC contra una base de datos
+remota en TiDB Cloud y sus resultados pueden exportarse a JSON, Excel y
+PDF, con opción de enviar una notificación por correo electrónico.
+Tecnologías utilizadas
+- Java 17: lenguaje de programación.
+- Maven: gestión de dependencias y construcción.
+- MySQL: persistencia de usuarios y empleados.
+- TiDB Cloud: base de datos relacional remota para las consultas
+  del CEA 2.
+- JDBC y PreparedStatement: conexión y ejecución de consultas SQL
+  parametrizadas.
+- JSON, Excel (.xlsx) y PDF: formatos de exportación.
+- JavaMail: integración para el envío de correo.
+- Brevo: proveedor SMTP utilizado para las notificaciones.
+- JUnit 5: pruebas unitarias.
+- JaCoCo: medición de cobertura.
+- Apache NetBeans: entorno de desarrollo.
+Arquitectura del proyecto
+El proyecto sigue los principios de arquitectura hexagonal y separa las
+responsabilidades en:
+- Dominio: modelos, objetos de valor, eventos, excepciones y
+  reglas del negocio.
+- Aplicación: casos de uso, servicios y puertos que coordinan las
+  operaciones.
+- Infraestructura: adaptadores, persistencia, conexiones a bases
+  de datos, configuración y componentes de entrada y salida.
+Esta separación mantiene la lógica del negocio independiente de los
+detalles técnicos.
+Elementos de Domain-Driven Design implementados
+Modelo de dominio
+EmpleadoModel representa al empleado y utiliza objetos de valor para
+manejar y validar sus datos principales.
+Objetos de valor
+Se implementaron NombreEmpleado, DocumentoEmpleado, CargoEmpleado
+y Salario. Estas clases centralizan validaciones y representan
+conceptos propios del dominio.
+Eventos de dominio
+Se implementaron EmpleadoRegistradoDomainEvent y
+EmpleadoActualizadoDomainEvent. Representan hechos importantes
+relacionados con los empleados. Las clases están creadas y probadas,
+aunque su publicación y consumo todavía no están conectados al flujo de
+los casos de uso.
+Fábrica
+EmpleadoFactory centraliza la creación de instancias de
+EmpleadoModel.
+Especificación
+EmpleadoConSalarioMinimoSpecification permite comprobar si un empleado
+cumple una condición relacionada con su salario mínimo.
+Excepciones de dominio
+EmpleadoInvalidoException representa errores relacionados con datos
+inválidos de un empleado.
+Funcionalidades
+Gestión de usuarios
 - Registrar usuarios.
 - Consultar usuarios.
 - Actualizar información de usuarios.
 - Eliminar usuarios.
 - Listar usuarios registrados.
-
-### Gestión de empleados
-
-Se implementan las operaciones CRUDL para la administración de empleados:
-
+Gestión de empleados
 - Registrar empleados.
 - Consultar empleados por identificador.
 - Actualizar información de empleados.
 - Eliminar empleados.
 - Listar empleados registrados.
+Consultas del Caso de Estudio Asignado 2 (CEA 2)
+Se implementaron cinco consultas seleccionadas del listado de preguntas
+del CEA 2. Sus identificadores originales son CEA 1, CEA 3, CEA 4, CEA 7
+y CEA 14. Estos números identifican las preguntas del caso de estudio y
+no representan casos de estudio diferentes.
 
-### Consultas CEA2 mediante JDBC
+Las consultas se ejecutan desde el menú de consola mediante JDBC y
+PreparedStatement.
+CEA 1 -- Empleado con el sueldo base más alto
+- Qué consulta: identifica al empleado o empleados que tienen el
+  sueldo base más alto entre los contratos activos.
+- Filtros/parámetros: no recibe parámetros externos. La consulta
+  considera únicamente contratos cuyo estado es ACTIVO y compara el
+  sueldo con el máximo de los contratos activos.
+- Tablas relacionadas: empleado, contrato y puesto.
+- Resultado esperado: documento, nombres, apellidos, sueldo base y
+  puesto del empleado que tenga el mayor sueldo base activo. Si existe
+  un empate, devuelve los empleados que compartan ese máximo.
+CEA 3 -- Trienios y contratos nuevos con sueldo mayor
+- Qué consulta: reúne dos situaciones: trienios devengados y
+  contratos nuevos cuyo sueldo base supera el sueldo de los contratos
+  anteriores del mismo empleado.
+- Filtros/parámetros: rango de fechas configurado para la
+  consulta. En la integración de consola se suministran fechaInicio
+  y fechaFin (2020-01-01 y 2026-12-31).
+- Tablas relacionadas: trienio, contrato y empleado.
+- Resultado esperado: filas con documento, nombres, apellidos,
+  motivo, fecha y valor. El motivo identifica si el registro
+  corresponde a un trienio devengado o a un contrato nuevo con sueldo
+  mayor. La consulta combina ambos conjuntos mediante UNION.
+CEA 4 -- Empleados con cargos de jefe o gerente
+- Qué consulta: identifica empleados que tienen un contrato activo
+  asociado a un puesto cuyo nombre corresponde a jefe o gerente.
+- Filtros/parámetros: no recibe parámetros externos. Aplica el
+  estado ACTIVO y busca nombres de puesto que contengan Jefe o
+  Gerente.
+- Tablas relacionadas: empleado, contrato y puesto.
+- Resultado esperado: documento, nombres, apellidos, nombre del
+  cargo y estado del contrato de los empleados que cumplan las
+  condiciones.
+CEA 7 -- Adelantos de sueldo y libranzas
+- Qué consulta: identifica deducciones de nómina correspondientes
+  a adelantos de sueldo y libranzas.
+- Filtros/parámetros: utiliza los patrones "%adelanto%" y
+  "%libranza%" como filtros de concepto en la configuración de la
+  consulta.
+- Tablas relacionadas: nomina_deduccion, deduccion, nomina,
+  contrato y empleado.
+- Resultado esperado: documento, nombres, apellidos, concepto de
+  deducción, importe y periodo de nómina (año y mes) para los
+  adelantos y libranzas encontrados.
+CEA 14 -- Empleados con edad igual o superior a 58 años
+- Qué consulta: identifica empleados cuya edad calculada alcanza o
+  supera los 58 años.
+- Filtros/parámetros: fecha de referencia configurada en
+  fechaReferencia (2026-12-03) y edad mínima de 58 años. Se excluyen
+  registros sin fecha de nacimiento.
+- Tablas relacionadas: empleado.
+- Resultado esperado: documento, nombres, apellidos, fecha de
+  nacimiento y edad calculada. Los resultados se ordenan de mayor a
+  menor edad.
+Nota sobre los filtros: los valores indicados corresponden a los
+parámetros configurados en el menú de la aplicación. Las consultas
+utilizan PreparedStatement para enlazar los valores en la ejecución
+JDBC.
 
-El proyecto incorpora un módulo de consultas que permite recuperar información desde una base de datos TiDB Cloud mediante JDBC.
+Base de datos remota
+Las consultas del CEA 2 se ejecutan contra la base de datos
+cea2_nomina_examen, alojada en TiDB Cloud. El esquema contiene las
+siguientes tablas:
+- empleado
+- departamento
+- puesto
+- contrato
+- complemento
+- contrato_complemento
+- deduccion
+- nomina
+- nomina_deduccion
+- trienio
+La estructura utiliza claves primarias, claves foráneas y restricciones
+de integridad para representar las relaciones entre las entidades. La
+conexión se realiza mediante JDBC, sin utilizar un ORM.
 
-Se implementaron cinco consultas identificadas como:
+El proyecto también utiliza MySQL para la persistencia de usuarios y
+empleados. La conexión de cada módulo se configura de manera
+independiente.
+Exportación de resultados
+Los resultados de cualquiera de las consultas implementadas pueden
+exportarse en tres formatos:
+- JSON: almacena los resultados como información estructurada.
+- Excel (.xlsx): genera una hoja de cálculo con los registros
+  consultados.
+- PDF: genera un documento con los resultados.
+Los archivos generados se almacenan en el directorio exportaciones del
+proyecto. La implementación aplica el patrón Strategy, con un
+contrato común y una estrategia específica para cada formato de
+exportación.
+Notificaciones por correo electrónico
+Se integró JavaMail con el servicio SMTP de Brevo. Después de generar
+una exportación, la aplicación permite enviar una notificación a la
+dirección configurada.
 
-- CEA1.
-- CEA3.
-- CEA4.
-- CEA7.
-- CEA14.
-
-Las consultas utilizan JDBC y `PreparedStatement` para ejecutar instrucciones SQL y obtener los resultados de la base de datos.
-
-La conexión permite trabajar con información alojada en TiDB Cloud sin depender de una instancia local para este módulo.
-
-### Exportación de resultados
-
-El sistema permite exportar los resultados obtenidos de las consultas CEA2 en tres formatos:
-
-- **JSON:** genera archivos con los resultados estructurados en formato JSON.
-- **Excel (.xlsx):** genera hojas de cálculo con la información consultada.
-- **PDF:** genera documentos con los resultados de las consultas.
-
-Los archivos generados se almacenan en el directorio `exportaciones` del proyecto.
-
-La exportación está integrada con el flujo de consultas, permitiendo seleccionar el formato deseado desde la interfaz de consola.
-
-### Notificaciones por correo electrónico
-
-Se integró un mecanismo de notificación mediante correo electrónico utilizando JavaMail y el servicio SMTP de Brevo.
-
-Después de realizar una exportación, el sistema intenta enviar una notificación al destinatario configurado.
-
-El mensaje incluye información relacionada con:
-
-- Identificador de la consulta.
+El mensaje informa:
+- Nombre o identificador de la consulta.
 - Fecha y hora de la exportación.
-- Formato del archivo generado.
+- Formato del archivo.
 - Cantidad de registros exportados.
-
-El envío de notificaciones está separado mediante un puerto de salida y un adaptador de infraestructura, manteniendo los principios de la arquitectura hexagonal.
-
-Si ocurre un error durante el envío del correo, el sistema informa la situación al usuario y conserva el archivo exportado.
-
-## Persistencia y conexión a bases de datos
-
-El proyecto utiliza mecanismos de conexión y persistencia diferenciados según las funcionalidades:
-
-- **MySQL:** utilizado para la persistencia de usuarios y empleados.
-- **TiDB Cloud:** utilizado para ejecutar las consultas CEA2.
-- **JDBC:** utilizado para la comunicación con la base de datos y la ejecución de consultas SQL.
-
-La configuración de las conexiones se administra mediante los componentes de infraestructura del proyecto.
-
-## Pruebas
-
-El proyecto incluye pruebas unitarias para verificar el comportamiento de los modelos, objetos de valor, eventos, excepciones y patrones implementados.
-
-También se realizaron verificaciones funcionales de las consultas y funcionalidades de exportación y notificación.
-
-Entre las pruebas realizadas se encuentran:
-
-- Ejecución de las consultas CEA2.
-- Recuperación de registros desde TiDB Cloud.
-- Exportación de resultados a JSON.
-- Generación de archivos Excel.
-- Generación de documentos PDF.
+El envío se encuentra separado mediante un puerto de salida y un
+adaptador de infraestructura. Si ocurre un error durante el envío del
+correo, la aplicación informa el estado de la notificación y conserva el
+archivo generado.
+Pruebas y verificaciones
+Se realizaron pruebas unitarias y verificaciones funcionales
+relacionadas con el dominio y las funcionalidades de la Unidad 4, entre
+ellas:
+- Ejecución de las cinco consultas contra TiDB Cloud.
+- Recuperación de registros mediante JDBC.
+- Exportación de resultados a JSON, Excel y PDF.
 - Envío real de notificaciones mediante Brevo.
-- Simulación de errores de conexión SMTP.
-- Verificación de que los archivos exportados se conservan cuando ocurre un fallo en el envío del correo.
-
-La cobertura de las pruebas unitarias se verifica mediante JaCoCo.
-
-## Configuración y ejecución
-
-### Requisitos
-
-Para ejecutar el proyecto se requiere:
-
-- Java Development Kit (JDK) 17.
+- Simulación de un error de conexión SMTP.
+- Comprobación de que el archivo exportado se conserva cuando falla la
+  notificación.
+La cobertura de las pruebas unitarias se mide mediante JaCoCo. La
+construcción del proyecto se realiza desde Apache NetBeans mediante
+Maven.
+Configuración y ejecución
+Requisitos
+- JDK 17.
 - Apache NetBeans.
 - Maven.
-- Acceso a las bases de datos correspondientes.
-- Configuración de las variables de entorno necesarias para las conexiones y el servicio de correo electrónico.
-
-### Apertura del proyecto
-
+- Acceso a la base de datos MySQL utilizada por el módulo de usuarios
+  y empleados.
+- Acceso a TiDB Cloud para ejecutar las consultas del CEA 2.
+- Variables de entorno para las conexiones y el servicio de correo.
+Apertura y ejecución
 1. Abrir Apache NetBeans.
 2. Seleccionar la opción para abrir un proyecto existente.
-3. Ubicar la carpeta del proyecto.
-4. Abrirlo como proyecto Maven.
-5. Esperar a que Maven resuelva las dependencias.
-6. Ejecutar la construcción del proyecto mediante Clean and Build.
-7. Ejecutar la clase principal de la aplicación.
+3. Ubicar la carpeta del proyecto y abrirlo como proyecto Maven.
+4. Esperar a que Maven resuelva las dependencias.
+5. Ejecutar Clean and Build.
+6. Ejecutar la clase principal de la aplicación.
+Variables de entorno de TiDB Cloud
+  Variable             Descripción
+  CEA2_DB_HOST       Host del servidor TiDB Cloud.
+CEA2_DB_PORT       Puerto de conexión.
+CEA2_DB_NAME       Nombre de la base de datos.
+CEA2_DB_USERNAME   Usuario de conexión.
+DB_PASSWORD        Contraseña de la base de datos.
 
-### Configuración del correo electrónico
+Se debe utilizar la configuración SSL requerida por TiDB Cloud.
+Variables de entorno de Brevo
+  Variable                            Descripción
+  SMTP_HOST                         Servidor SMTP.
 
-Para habilitar el envío de notificaciones mediante Brevo, se deben configurar las siguientes variables de entorno:
+  SMTP_PORT                         Puerto SMTP.
 
-| Variable | Descripción |
-|---|---|
-| `SMTP_HOST` | Servidor SMTP de Brevo. |
-| `SMTP_PORT` | Puerto de conexión SMTP. |
-| `SMTP_USERNAME` | Usuario SMTP proporcionado por Brevo. |
-| `SMTP_PASSWORD` | Contraseña SMTP. |
-| `SMTP_FROM_ADDRESS` | Dirección de correo remitente verificada. |
-| `SMTP_FROM_NAME` | Nombre del remitente. |
-| `SMTP_NOTIFICATION_TO_ADDRESS` | Dirección de correo que recibirá las notificaciones. |
+  SMTP_USERNAME                     Usuario SMTP proporcionado por
+Brevo.
 
-Las credenciales deben configurarse mediante variables de entorno y no deben almacenarse directamente en el código fuente ni publicarse en el repositorio.
+  SMTP_PASSWORD                     Contraseña SMTP.
 
-## Estructura general del proyecto
+  SMTP_FROM_ADDRESS                 Dirección remitente verificada.
 
+  SMTP_FROM_NAME                    Nombre del remitente.
+SMTP_NOTIFICATION_TO_ADDRESS      Dirección que recibe las
+notificaciones.
+Las credenciales deben configurarse mediante variables de entorno. No
+deben almacenarse en el código fuente ni publicarse en el repositorio.
+Las contraseñas también deben excluirse de los reportes y correos.
+Estructura general
 El proyecto se organiza en los siguientes componentes principales:
-
-- `domain`: modelos, objetos de valor, eventos y excepciones del dominio.
-- `application`: servicios, casos de uso y puertos de comunicación.
-- `infrastructure`: adaptadores, persistencia, configuración y conexiones externas.
-- `exportaciones`: directorio destinado a almacenar los archivos generados por las consultas.
-
-La estructura mantiene la separación de responsabilidades y facilita la incorporación de nuevas funcionalidades.
-
-## Propósito académico
-
-Este proyecto se desarrolla como parte de las actividades de Desarrollo de Software, con el propósito de aplicar arquitectura hexagonal, conceptos de Domain-Driven Design, patrones de diseño, pruebas automatizadas, persistencia de datos, consultas SQL, generación de reportes, integración de servicios externos y control de versiones con Git.
-
-El desarrollo permite integrar los conocimientos adquiridos durante las actividades académicas en una aplicación de escritorio organizada por capas y orientada a la separación de responsabilidades.
+- domain: modelos, objetos de valor, eventos y excepciones del
+  dominio.
+- application: servicios, casos de uso y puertos.
+- infrastructure: adaptadores, persistencia, configuración y
+  conexiones externas.
+- exportaciones: directorio destinado a los archivos generados.
+Control de versiones
+El desarrollo se gestionó mediante Git y GitHub, utilizando ramas de
+trabajo, commits descriptivos y Pull Requests hacia la rama principal
+main.
+Propósito académico
+Este proyecto forma parte de las actividades de Desarrollo de Software
+de Ingeniería de Software de la Universidad de Cartagena. Su propósito
+es aplicar arquitectura hexagonal, Domain-Driven Design, patrones de
+diseño, pruebas automatizadas, persistencia relacional, consultas SQL,
+integración con servicios externos, exportación de reportes y control de
+versiones.
